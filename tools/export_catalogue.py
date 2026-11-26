@@ -49,6 +49,16 @@ for entrance in yaml.safe_load((data / 'entrance_shuffle_data.yaml').read_text(e
                     if scene not in grotto_scenes.setdefault(destination, []):
                         grotto_scenes[destination].append(scene)
 for area in world:
+    # F_SP111's zrARock barrier uses saved stage 3 switch 0x66. The passage
+    # can already be open without the randomizer Gate Keys/escort event. This
+    # only opens the physical connection, never Rutela's reward or other gates.
+    graveyard_passage = {
+        'Kakariko Graveyard': 'Kakariko Graveyard Pond',
+        'Kakariko Graveyard Pond': 'Kakariko Graveyard',
+    }
+    if area['Name'] in graveyard_passage:
+        target = graveyard_passage[area['Name']]
+        area['Exits'][target] = f"({area['Exits'][target]}) or Kakariko_Graveyard_Pond_Open"
     if area['Name'] == 'Outside Castle Town South':
         area.setdefault('Events', {})['South Castle Town Tightrope Ledge Reached'] = 'Clawshot'
         area['Locations']['Outside South Castle Town Tightrope Chest'] = "'South_Castle_Town_Tightrope_Ledge_Reached' and Can_Use_Tightrope"
@@ -132,11 +142,12 @@ for area in world:
         'Temple of Time Poe Behind Gate': ('Temple Poe Gate Opened', 'Dominion_Rod'),
         'Sacred Grove Temple of Time Owl Statue Poe': ('Sacred Grove Poe Statue Moved', 'Dominion_Rod'),
         'Isle of Riches Poe': ('Isle of Riches Flight Purchased', "Can_Talk_to_Humans and 'Can_Farm_Rupees'"),
+        'Hidden Village Poe': ('Hidden Village Poe Rooftop Reached', "Bow and Clawshot and 'Can_Show_Ilia_Ilias_Charm'"),
     }
     for name, (event, obstacle) in poe_obstacles.items():
         if name in (area.get('Locations') or {}):
             events[event] = obstacle
-            night = 'Night and ' if name == 'Isle of Riches Poe' else ''
+            night = 'Night and ' if name in ('Isle of Riches Poe', 'Hidden Village Poe') else ''
             area['Locations'][name] = night + "'" + event.replace(' ', '_') + "' and Can_Use_Senses"
     for name, requirement in (area.get('Locations') or {}).items():
         access.setdefault(name, []).append({'area': area['Name'], 'requirement': str(requirement)})
@@ -259,6 +270,12 @@ for entry in yaml.safe_load((data / 'entrance_shuffle_data.yaml').read_text(enco
 result = {'version': 1, 'source': 'mods/randomizer/generator/data', 'checks': checks,
           'items': items, 'areas': world, 'stage_labels': stage_labels, 'entrance_edges': entrance_edges,
           'macros': yaml.safe_load((data / 'macros.yaml').read_text(encoding='utf-8'))}
+# Live bag contents (including Barnes' buyback/refill) prove usable bombs even
+# before the generator can establish an unlimited refill route. Keep that route
+# as an alternative and retain the normal bag and human-form requirements.
+for bomb_type in ('Regular', 'Water'):
+    result['macros'][f'{bomb_type} Bombs'] = (
+        f"Bomb_Bag and ({bomb_type}_Bomb_Ammo or 'Can_Refill_{bomb_type}_Bombs') and Human_Link")
 result['setting_options'] = {
     setting['Name']: [str(next(iter(option))) if isinstance(option, dict) else str(option)
                       for option in setting.get('Options', [])]

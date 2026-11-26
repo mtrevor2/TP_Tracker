@@ -1,12 +1,12 @@
 # TPTracker requirements and installation
 
-These requirements apply to TPTracker 0.4.45.
+These requirements apply to TPTracker 0.4.54.
 
 ## Required
 
-- A compatible Dusklight installation with native mod support and the Dusklight Randomizer enabled.
+- A compatible Dusklight installation with native mod support. Enable Dusklight Randomizer when playing a randomized save; normal Play is also supported.
 - Your own game data configured in Dusklight.
-- A randomizer save and its matching seed settings. Automatic seed selection uses the selected save's randomizer sidecar; save a new seed once, or select its log manually in TPTracker's options.
+- For randomized saves, matching seed settings. Automatic seed selection uses the selected save's randomizer sidecar; save a new seed once, or select its log manually in TPTracker's options. Normal Play does not need a seed log.
 
 ## Platforms
 
@@ -14,7 +14,7 @@ The single multiplatform `.dusk` includes Windows x64, Linux x64/ARM64, macOS In
 
 ## Install or update
 
-1. Extract the ZIP and install `TPTracker-0.4.45-multiplatform.dusk` through Dusklight's mod installation workflow, or place it in Dusklight's `mods` directory.
+1. If downloaded as a ZIP, extract it. Install `TPTracker-0.4.54-multiplatform.dusk` through Dusklight's mod installation workflow, or place it in Dusklight's `mods` directory. Windows users can also use `TPTracker-0.4.54-windows-amd64.dusk`.
 2. Keep only one active TPTracker package; move the older version outside the `mods` directory before enabling the update.
 3. Restart Dusklight and enable TPTracker in its Mods menu. Assign a keyboard/controller shortcut in TPTracker's options if desired.
 
@@ -39,7 +39,7 @@ The 0.4.36 projection tests cover normal/Mirror Mode map alignment, zoom and pan
 
 The 0.4.38 filter preferences persist through Dusklight config independently of game saves. Choose your preferences once after updating from older versions, which did not store them.
 
-Closest-zoom map inspection: left-click a visible individual check icon, or hold RT/R2 and press A/Cross (south face button) over it. One B/Back or Esc closes map-opened details. Temple maps use the center reticle for controller selection. Count markers containing multiple checks remain summaries.
+Closest-zoom map inspection: left-click a visible check icon, or press A/Cross (south face button) over it. Custom Check Info bindings replace the default controller shortcut; mouse clicks remain available. One B/Back or Esc closes map-opened details. Temple maps use the center reticle for controller selection. Stacked checks open details with a tab for each check.
 
 The Map: Show Check Info hint option hides only the visual prompt; it does not disable map inspection. The setting is remembered after closing Dusklight.
 
