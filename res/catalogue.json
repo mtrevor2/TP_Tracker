@@ -24651,7 +24651,7 @@
         "Kakariko Graveyard Twilit Insect": "Can_Defeat_Eldin_Twilit_Insect"
       },
       "Exits": {
-        "Kakariko Graveyard Pond": "'Can_Follow_Rutella'",
+        "Kakariko Graveyard Pond": "('Can_Follow_Rutella') or Kakariko_Graveyard_Pond_Open",
         "Lower Kakariko Village": "Nothing"
       }
     },
@@ -24669,7 +24669,7 @@
       },
       "Exits": {
         "Lake Hylia": "Water_Bombs and (Iron_Boots or Zora_Armor)",
-        "Kakariko Graveyard": "'Can_Follow_Rutella'"
+        "Kakariko Graveyard": "('Can_Follow_Rutella') or Kakariko_Graveyard_Pond_Open"
       },
       "Events": {
         "Can Warp": "Nothing",
@@ -32989,8 +32989,8 @@
     "Gale Boomerang": "Gale_Boomerang and Human_Link",
     "Iron Boots": "Iron_Boots and Human_Link",
     "Bow": "Progressive_Bow and 'Can_Refill_Arrows' and Human_Link",
-    "Regular Bombs": "Bomb_Bag and 'Can_Refill_Regular_Bombs' and Human_Link",
-    "Water Bombs": "Bomb_Bag and 'Can_Refill_Water_Bombs' and Human_Link",
+    "Regular Bombs": "Bomb_Bag and (Regular_Bomb_Ammo or 'Can_Refill_Regular_Bombs') and Human_Link",
+    "Water Bombs": "Bomb_Bag and (Water_Bomb_Ammo or 'Can_Refill_Water_Bombs') and Human_Link",
     "Bombs": "Regular_Bombs or Water_Bombs",
     "Bomb Arrows": "Bow and Bombs",
     "Spinner": "Spinner and Human_Link",

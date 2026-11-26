@@ -550,7 +550,11 @@ void scan() {
         [](int event) { return savedEvent(static_cast<unsigned>(event)); });
     inventory["Forest Temple Second Monkey Door Unlocked"] = tracker::forestSecondMonkeyDoorUnlocked(
         [](int save, int flag) { return dComIfGs_isStageSwitch(save, flag) != 0; });
-    inventory["Bomb Bag"] = 0;
+    inventory["Kakariko Graveyard Pond Open"] = tracker::graveyardPondOpen(
+        [](int save, int flag) { return dComIfGs_isStageSwitch(save, flag) != 0; });
+    tracker::bombInventory(inventory,
+        [](int slot) { return dComIfGs_getItem(slot,false); },
+        [](int bag) { return dComIfGs_getBombNum(static_cast<u8>(bag)); });
     // Custom randomizer keys unlock persistent switches, not the current room's key counter.
     inventory["Faron Woods Coro Key"] = dComIfGs_isStageSwitch(0x2,0x0c) != 0;
     inventory["North Faron Woods Gate Key"] = dComIfGs_isStageSwitch(0x2,0x14) != 0;
@@ -561,7 +565,6 @@ void scan() {
     // Desert is native field-map region 5 (bit 0x20). A previous visit can
     // keep its warps usable even if the original route is no longer available.
     inventory["Desert Map Unlocked"] = dComIfGs_isRegionBit(5) != 0;
-    for (int i=0;i<3;++i) inventory["Bomb Bag"] += dComIfGs_getItem(SLOT_15+i,false)!=0xff;
     inventory["Goron Mines Key Shard"] = tracker::goronKeyShards(
         [](int id) { return dComIfGs_isItemFirstBit(static_cast<u8>(id)) != 0; },
         dComIfGs_isDungeonItemBossKey(0x11) != 0);

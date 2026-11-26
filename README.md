@@ -1,4 +1,13 @@
-# TPTracker 0.4.53
+# TPTracker 0.4.54
+
+## 0.4.54 Water Bomb inventory detection
+
+- Reads the current contents and quantity of all three bomb bags, including Water Bombs purchased after selling regular bombs at Barnes. Carried Water Bombs now satisfy underwater bomb requirements without first proving access to a refill location.
+- Recognizes the saved flag for the opened Kakariko Graveyard pond passage, even without Gate Keys. This fixes the reported underwater boulder rupee when the passage is already open and the player has the required equipment and Water Bombs; unrelated keys and Rutela's reward requirements remain separate.
+- Refreshes bomb availability after buying, selling, replacing or using bombs. Empty bags and regular bombs do not count as carried Water Bombs. Existing refill routes, area access and equipment requirements still apply.
+- Check Details includes the relevant carried bomb quantity.
+
+Release packages are staged in `dist/TPTracker-0.4.54-multiplatform.dusk` and `dist/TPTracker-0.4.54-windows-amd64.dusk`.
 
 ## 0.4.53 Bottom check descriptions and A to inspect
 

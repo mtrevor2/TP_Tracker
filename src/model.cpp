@@ -403,6 +403,12 @@ Truth Model::evaluate(std::string expression, int form, std::set<std::string> st
     if (s == "Day") return truth(form == 0 || form == 2);
     if (s == "Night") return truth(form == 1 || form == 3);
     if (s == "Twilight") return truth(form == 4);
+    // These are live observations, not randomized items. Missing observations
+    // add no alternative access; the original item/refill routes still apply.
+    if (s == "Regular Bomb Ammo" || s == "Water Bomb Ammo" || s == "Kakariko Graveyard Pond Open") {
+        const auto observed=inventory.find(s);
+        return truth(observed!=inventory.end() && observed->second>0);
+    }
     if(const auto observed=vanillaEvent(*this,s)) return *observed;
     if (s.front() == '\'' && s.back() == '\'') {
         auto it = events.find(s.substr(1, s.size() - 2));
